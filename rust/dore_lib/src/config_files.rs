@@ -83,9 +83,13 @@ impl ConfigFilesInfo {
                     }
                 }
 
-                if remote.is_some() {
+                if remote.is_some() && compose.is_some() {
                     break 'a;
                 }
+            }
+
+            if remote.is_some() {
+                break;
             }
 
             if cwd.parent().is_some() {
