@@ -1,0 +1,20 @@
+on:
+  push:
+
+name: Unit tests
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Rust deps cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run unit tests
+        run: cargo test --no-fail-fast --color never --workspace
+
+      - name: Run clippy
+        run: cargo clippy --workspace -- -D warnings
