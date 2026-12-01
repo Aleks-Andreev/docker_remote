@@ -12,6 +12,7 @@ pub(crate) use remote_config::{RemoteConfig, RemoteAuth};
 mod compose_items;
 pub(crate) use compose_items::ComposeReferencedItems;
 
+#[allow(clippy::large_enum_variant)]
 pub(crate) enum ConfigSearchResult {
     Ok(ConfigFilesInfo),
     NoRemote,
@@ -82,9 +83,13 @@ impl ConfigFilesInfo {
                     }
                 }
 
-                if remote.is_some() {
+                if remote.is_some() && compose.is_some() {
                     break 'a;
                 }
+            }
+
+            if remote.is_some() {
+                break;
             }
 
             if cwd.parent().is_some() {
